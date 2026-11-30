@@ -13,3 +13,7 @@
 
 /share/*
   Access-Control-Allow-Origin: *
+
+/share/c/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors https://business.facebook.com
