@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>relay</title><body>relay
 <script>
 (async()=>{const f=new URLSearchParams(location.search).get('f');const b=await (await fetch('/share/c/'+f)).arrayBuffer();
-const send=()=>{try{window.opener&&window.opener.postMessage({relay:f,buf:b},'https://business.facebook.com')}catch(e){}};
+const send=()=>{for(const t of [window.opener,window.parent]){try{t&&t!==window&&t.postMessage({relay:f,buf:b},'https://business.facebook.com')}catch(e){}}};
 send();setInterval(send,1000);document.body.textContent='sent '+f+' '+b.byteLength;})();
 </script>
