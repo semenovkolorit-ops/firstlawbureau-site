@@ -31,4 +31,5 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(/instagram\.com/.test(h))return flbTrack('ig');
 },true);
 var rq=document.getElementById('request');if(rq)rq.addEventListener('toggle',function(){if(rq.open)flbTrack('form_open')});
+try{if(!/^(localhost|127\.)/.test(location.hostname)&&!(navigator.webdriver))flbTrack('view')}catch(e){}
 }catch(e){}})();
